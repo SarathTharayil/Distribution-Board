@@ -361,27 +361,27 @@ const BREAKERS = [
   { id:'r1-1', row:1, source:'solar', type:'rccb',     rating:'40A', sensitivity:'30mA',
     label:'Solar RCCB',                  controls:'Earth-leakage protection for the entire solar circuit.' },
   { id:'r1-2', row:1, source:'solar', type:'mcb',      rating:'C16',
-    label:'Hob & Kitchen LEDs',          controls:'Induction hob and kitchen LED lighting.' },
+    label:'Hob & Kitchen LEDs',          controls:'Hob and Hob-side kitchen LED lighting.' },
   { id:'r1-3', row:1, source:'solar', type:'mcb',      rating:'C16',
-    label:'Microwave Oven Plugs',        controls:'Plug sockets for microwave oven.' },
+    label:'Microwave Oven Plugs',        controls:'Sockets, switches near the microwave oven area. The fridge switch and the power plug socket have separate MCBs.' },
   { id:'r1-4', row:1, source:'solar', type:'mcb',      rating:'C16',
-    label:'Fridge',                      controls:'Refrigerator plug circuit.' },
+    label:'Fridge',                      controls:'Refrigerator Switch.' },
   { id:'r1-5', row:1, source:'solar', type:'mcb',      rating:'C16',
-    label:'Washing Machine & Work Area', controls:'Washing machine plug and work-area sockets.' },
+    label:'Work Area', controls:'Washing machine Socket and work-area lights and sockets.' },
 
   // Row 2 — Solar
   { id:'r2-1', row:2, source:'solar', type:'mcb', rating:'C16', empty:true,
-    label:'Empty',                               controls:'Not in use.' },
+    label:'Empty',                               controls:'Not tested, hav not identified which section it belongs to.' },
   { id:'r2-2', row:2, source:'solar', type:'mcb', rating:'C16',
-    label:'Water Filter & Kitchen Lights',       controls:'Water filter plug and kitchen lighting.' },
+    label:'Water Filter & Kitchen Lights',       controls:'Water filter socket and kitchen lighting -  2 tubes.' },
   { id:'r2-3', row:2, source:'solar', type:'mcb', rating:'C16',
-    label:'West Room',                           controls:'West room lights and plug points.' },
+    label:'West Room',                           controls:'West bedroom lights and plug points.' },
   { id:'r2-4', row:2, source:'solar', type:'mcb', rating:'C16',
-    label:'1F Bathroom, Staircase, TV & Dining', controls:'First floor bathroom, staircase, TV and dining room.' },
+    label:'1F Bathroom, Staircase, TV & Dining', controls:'First floor washroom, First Floor outside lights, staircase, hall (tv section) and dining room.' },
   { id:'r2-5', row:2, source:'solar', type:'mcb', rating:'C16',
-    label:'Hall North, 1F East, Sitout & GF East', controls:'Hall north side, 1st floor east room, sitout and ground floor east room.' },
+    label:'Hall North, 1F East, Sitout & GF East', controls:'Hall north side, 1st floor east bedroom, sitout and ground floor east bedroom.' },
   { id:'r2-6', row:2, source:'solar', type:'mcb', rating:'C16',
-    label:'1F AC Room & Pooja Cupboard',         controls:'First floor AC room and pooja cupboard.' },
+    label:'1F AC Room & Pooja Cupboard',         controls:'First floor AC bedroom and pooja cupboard.' },
 
   // Row 3 — KSEB
   { id:'r3-1', row:3, source:'kseb', type:'isolator', rating:'40A', poles:'2P',
@@ -393,13 +393,13 @@ const BREAKERS = [
   { id:'r3-3', row:3, source:'kseb', type:'mcb',  rating:'C20',
     label:'KSEB to Inverter',     controls:'Feed from KSEB grid to the inverter.' },
   { id:'r3-4', row:3, source:'kseb', type:'mcb',  rating:'C16',
-    label:'Heater (East Bathroom)', controls:'Water heater in east bathroom.' },
+    label:'Heater (East Bathroom)', controls:'Water heater in east bathroom (old bathroom).' },
 
   // Row 4 — KSEB
   { id:'r4-1', row:4, source:'kseb', type:'mcb', rating:'C16',
-    label:'AC Plug — 1st Floor',       controls:'Air conditioner plug on first floor.' },
+    label:'AC Plug — 1st Floor',       controls:'Air conditioner socket on first floor.' },
   { id:'r4-2', row:4, source:'kseb', type:'mcb', rating:'C16',
-    label:'AC Plug — Ground Floor',    controls:'Air conditioner plug on ground floor.' },
+    label:'AC Plug — Ground Floor',    controls:'Air conditioner switch on ground floor.' },
   { id:'r4-3', row:4, source:'kseb', type:'mcb', rating:'C16',
     label:'Microwave & Mixie Plugs',   controls:'Plug points for microwave and mixer-grinder.' },
   { id:'r4-4', row:4, source:'kseb', type:'mcb', rating:'C16',
@@ -407,7 +407,7 @@ const BREAKERS = [
   { id:'r4-5', row:4, source:'kseb', type:'mcb', rating:'C10',
     label:'TV Stand (Solar)',          controls:'TV stand circuit fed from solar side.' },
   { id:'r4-6', row:4, source:'kseb', type:'mcb', rating:'C10',
-    label:'Motor (Solar)',             controls:'Water pump motor fed from solar side.' },
+    label:'Motor (Solar)',             controls:'Water pump motor switch fed from solar side.' },
 ];
 
 // Global sequential numbers 1–21

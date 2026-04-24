@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "WebFetch(domain:api.anthropic.com)",
+      "Bash(cp webfetch-1777037419266-q7am3t.bin design.tar.gz)",
+      "Bash(tar -tzf design.tar.gz)",
+      "Bash(gunzip -c webfetch-1777037419266-q7am3t.bin)",
+      "Bash(tar -xzf design.tar.gz -C /tmp/)",
+      "Read(//tmp/**)",
+      "Bash(mkdir -p C:/Users/iamsa/.claude/projects/C--Users-iamsa-Documents-Dev-Projects-Distribution-Board/extracted)",
+      "Bash(tar -xzf design.tar.gz -C C:/Users/iamsa/.claude/projects/C--Users-iamsa-Documents-Dev-Projects-Distribution-Board/extracted)"
+    ]
+  }
+}

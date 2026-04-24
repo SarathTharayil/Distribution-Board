@@ -1,0 +1,633 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+<meta name="theme-color" content="#f5f4f1" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#111110" media="(prefers-color-scheme: dark)" />
+<title>Distribution Board</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg:       #f5f4f1;
+    --surface:  #ffffff;
+    --surface2: #eeede9;
+    --fg:       #181816;
+    --fg2:      #606059;
+    --fg3:      #a0a098;
+    --border:   rgba(0,0,0,.07);
+    --border2:  rgba(0,0,0,.13);
+    --solar:    #E8970A;
+    --solar-bg: #FEF3D0;
+    --solar-fg: #7A4F00;
+    --kseb:     #1A65CC;
+    --kseb-bg:  #DDEAFC;
+    --kseb-fg:  #0D3D80;
+    --danger:   #C0392B;
+    --danger-bg:rgba(192,57,43,.08);
+    --danger-bd:rgba(192,57,43,.22);
+    --r: 12px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg:       #111110;
+      --surface:  #1c1c1a;
+      --surface2: #252522;
+      --fg:       #eeedea;
+      --fg2:      #9e9e97;
+      --fg3:      #626259;
+      --border:   rgba(255,255,255,.06);
+      --border2:  rgba(255,255,255,.12);
+      --solar:    #F5A623;
+      --solar-bg: rgba(232,151,10,.16);
+      --solar-fg: #f5bc5c;
+      --kseb:     #4A8FE8;
+      --kseb-bg:  rgba(26,101,204,.2);
+      --kseb-fg:  #7bb3f5;
+      --danger-bg:rgba(192,57,43,.14);
+      --danger-bd:rgba(192,57,43,.3);
+    }
+  }
+
+  *, *::before, *::after { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0; padding: 0;
+    background: var(--bg); color: var(--fg);
+    font: 15px/1.5 'Poppins', -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+    overscroll-behavior: none;
+    min-height: 100svh;
+  }
+  body { padding-bottom: calc(24px + env(safe-area-inset-bottom)); }
+
+  /* ─── Page ────────────────────────────────────────── */
+  .page { max-width: 480px; margin: 0 auto; padding: 0 16px; }
+
+  /* ─── Header card ─────────────────────────────────── */
+  .hdr {
+    padding: max(24px, env(safe-area-inset-top)) 0 28px;
+  }
+  .hdr-card {
+    background: linear-gradient(160deg, #1e1e1c 0%, #141412 100%);
+    border-radius: 26px;
+    border: 1px solid rgba(255,255,255,.08);
+    box-shadow:
+      0 0 0 1px rgba(255,255,255,.04) inset,
+      0 20px 60px rgba(0,0,0,.45),
+      0 2px 8px rgba(0,0,0,.3);
+    overflow: hidden;
+    position: relative;
+  }
+  /* subtle inner glow */
+  .hdr-card::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 50% 0%, rgba(255,255,255,.06) 0%, transparent 65%);
+    pointer-events: none;
+  }
+  .hdr-inner {
+    padding: 24px 22px 0;
+    text-align: center;
+    position: relative;
+  }
+  .hdr-label {
+    font-size: 13px; font-weight: 500; letter-spacing: .02em;
+    color: rgba(255,255,255,.5);
+    margin: 0 0 16px;
+  }
+  .hdr-stat {
+    display: flex; align-items: flex-end; justify-content: center;
+    gap: 10px; margin-bottom: 4px;
+  }
+  .hdr-num {
+    font-size: 58px; font-weight: 700;
+    color: #ffffff; line-height: 1;
+    letter-spacing: -.03em;
+  }
+  .hdr-unit-col {
+    display: flex; flex-direction: column; align-items: flex-start;
+    padding-bottom: 8px; gap: 2px;
+  }
+  .hdr-unit {
+    font-size: 11px; font-weight: 500; letter-spacing: .06em;
+    text-transform: uppercase; color: rgba(255,255,255,.4);
+    line-height: 1.2;
+  }
+  .hdr-unit-val {
+    font-size: 20px; font-weight: 700; color: rgba(255,255,255,.85);
+    letter-spacing: -.01em; line-height: 1;
+  }
+  .hdr-sub-row {
+    font-size: 12px; color: rgba(255,255,255,.35); margin-bottom: 20px;
+    font-weight: 400; letter-spacing: .01em;
+  }
+  /* Segmented bar */
+  .hdr-bar {
+    display: flex; height: 5px; gap: 3px;
+    padding: 0 0 0 0;
+  }
+  .hdr-seg {
+    border-radius: 999px; flex-shrink: 0;
+    transition: opacity .2s;
+  }
+  /* Legend below card */
+  .hdr-legend {
+    display: flex; justify-content: center; gap: 20px;
+    padding: 14px 22px 18px;
+  }
+  .hdr-leg-item {
+    display: flex; align-items: center; gap: 7px;
+    font-size: 12px; font-weight: 500;
+    color: rgba(255,255,255,.55);
+  }
+  .hdr-leg-dot { width: 9px; height: 9px; border-radius: 50%; }
+
+  /* ─── Section ─────────────────────────────────────── */
+  .section { margin-top: 28px; }
+  .sec-hdr {
+    display: flex; align-items: center; gap: 8px;
+    margin-bottom: 10px; padding: 0 4px;
+  }
+  .sec-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+  .sec-title {
+    font-size: 11px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: .07em; color: var(--fg2); flex: 1;
+  }
+  .sec-count { font-size: 11px; color: var(--fg3); font-variant-numeric: tabular-nums; }
+
+  /* ─── Grouped card ────────────────────────────────── */
+  .group {
+    background: var(--surface);
+    border-radius: 18px;
+    border: 1px solid var(--border);
+    overflow: hidden;
+    box-shadow: 0 1px 4px rgba(0,0,0,.05);
+  }
+
+  .row-item {
+    display: flex; align-items: center; gap: 14px;
+    padding: 13px 16px;
+    cursor: pointer;
+    transition: background .1s;
+    -webkit-user-select: none; user-select: none;
+    position: relative;
+  }
+  .row-item + .row-item {
+    border-top: 1px solid var(--border);
+  }
+  .row-item:active { background: var(--surface2); }
+  @media (hover: hover) { .row-item:hover { background: var(--surface2); } }
+  .row-item.empty { opacity: .45; }
+
+  /* icon box wrapping the breaker visual */
+  .item-icon {
+    flex-shrink: 0;
+    width: 44px; height: 54px;
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+  }
+  .item-icon.solar { background: rgba(232,151,10,.12); }
+  .item-icon.kseb  { background: rgba(26,101,204,.11); }
+  @media (prefers-color-scheme: dark) {
+    .item-icon.solar { background: rgba(232,151,10,.18); }
+    .item-icon.kseb  { background: rgba(26,101,204,.22); }
+  }
+
+  .item-body { flex: 1; min-width: 0; }
+  .item-name {
+    font-size: 14.5px; font-weight: 600;
+    color: var(--fg); line-height: 1.3;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .item-type {
+    font-size: 11.5px; font-weight: 400; color: var(--fg3);
+    margin-top: 1px;
+  }
+
+  .item-num {
+    flex-shrink: 0;
+    font-size: 13px; font-weight: 600;
+    color: var(--fg3);
+    font-variant-numeric: tabular-nums;
+    min-width: 22px; text-align: right;
+  }
+
+  /* ─── Breaker visual (list) ───────────────────────── */
+  .bv {
+    flex-shrink: 0; width: 36px;
+    border-radius: 6px; overflow: hidden;
+    border: 1px solid var(--border2);
+    box-shadow: 0 1px 3px rgba(0,0,0,.08);
+    display: flex; flex-direction: column;
+  }
+  .bv-bar { height: 6px; }
+  .bv-body {
+    padding: 3px 3px 4px;
+    display: flex; flex-direction: column;
+    align-items: center; gap: 2px;
+    min-height: 42px; justify-content: center;
+  }
+  .bv-handle {
+    width: 19px; height: 15px; border-radius: 2px;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: inset 0 -2px 0 rgba(0,0,0,.28), 0 1px 1px rgba(0,0,0,.15);
+  }
+  .bv-handle span { color: #fff; font-size: 7px; font-weight: 800; }
+  /* RCCB test button (list) */
+  .bv-test {
+    font-size: 5.5px; font-weight: 800; letter-spacing: .04em;
+    color: #fff; background: rgba(255,255,255,.22);
+    border-radius: 2px; padding: 1px 3px; line-height: 1.3;
+  }
+  /* Isolator two-bar symbol */
+  .bv-iso {
+    display: flex; flex-direction: column; gap: 2px; align-items: center;
+  }
+  .bv-iso-bar {
+    width: 14px; height: 3px; border-radius: 1px;
+    background: rgba(255,255,255,.7);
+  }
+
+  /* ─── Large visual (popup) ────────────────────────── */
+  .bv-lg {
+    flex-shrink: 0; width: 60px;
+    border-radius: 10px; overflow: hidden;
+    border: 1px solid var(--border2);
+    box-shadow: 0 4px 14px rgba(0,0,0,.13);
+    display: flex; flex-direction: column;
+  }
+  .bv-lg .bv-bar  { height: 10px; }
+  .bv-lg .bv-body { min-height: 70px; gap: 5px; padding: 7px 5px 8px; }
+  .bv-lg .bv-handle { width: 28px; height: 22px; border-radius: 3px; }
+  .bv-lg .bv-handle span { font-size: 10px; }
+  .bv-lg .bv-test {
+    font-size: 7px; padding: 2px 5px; border-radius: 3px;
+  }
+  .bv-lg .bv-iso-bar { width: 18px; height: 4px; }
+  .bv-lg .bv-iso { gap: 3px; }
+
+  /* ─── Scrim ───────────────────────────────────────── */
+  .scrim {
+    position: fixed; inset: 0; z-index: 100;
+    background: rgba(0,0,0,.5);
+    -webkit-backdrop-filter: blur(5px); backdrop-filter: blur(5px);
+    opacity: 0; pointer-events: none;
+    transition: opacity .2s;
+  }
+  .scrim.open { opacity: 1; pointer-events: auto; }
+
+  /* ─── Popup ───────────────────────────────────────── */
+  .popup {
+    position: fixed; z-index: 101;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%) scale(.94);
+    opacity: 0; pointer-events: none;
+    width: min(94vw, 440px);
+    background: var(--surface);
+    border-radius: 22px;
+    box-shadow: 0 28px 80px rgba(0,0,0,.3);
+    transition: transform .22s cubic-bezier(.28,.82,.28,1), opacity .18s;
+    overflow: hidden;
+  }
+  .popup.open {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 1; pointer-events: auto;
+  }
+  .popup-stripe { height: 5px; }
+  .popup-body { padding: 22px 22px 26px; position: relative; }
+
+  .popup-hdr { display: flex; gap: 16px; align-items: flex-start; margin-bottom: 20px; }
+  .popup-info { flex: 1; min-width: 0; }
+  .popup-name {
+    font-size: 20px; font-weight: 700;
+    letter-spacing: -.01em; line-height: 1.2;
+    margin: 0 0 10px; color: var(--fg);
+    padding-right: 30px;
+  }
+  .popup-tags { display: flex; gap: 6px; flex-wrap: wrap; }
+  .ptag {
+    font-size: 11.5px; font-weight: 600;
+    padding: 4px 10px; border-radius: 999px; letter-spacing: .01em;
+  }
+  .ptag.solar { background: var(--solar-bg); color: var(--solar-fg); }
+  .ptag.kseb  { background: var(--kseb-bg);  color: var(--kseb-fg); }
+  .ptag.neutral {
+    background: var(--surface2); color: var(--fg2);
+    border: 1px solid var(--border2);
+  }
+
+  .popup-close {
+    position: absolute; top: 16px; right: 16px;
+    width: 28px; height: 28px; border-radius: 50%;
+    border: 0; background: var(--surface2); color: var(--fg2);
+    font-size: 14px; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    transition: background .1s;
+  }
+  .popup-close:hover { background: var(--border2); }
+
+  .popup-divider { border: none; border-top: 1px solid var(--border); margin: 18px 0 16px; }
+
+  .popup-sect-lbl {
+    font-size: 10.5px; font-weight: 700; letter-spacing: .08em;
+    text-transform: uppercase; color: var(--fg3); margin: 0 0 8px;
+  }
+  .popup-controls { font-size: 15px; line-height: 1.6; color: var(--fg); margin: 0; }
+
+  .warn-box {
+    display: flex; gap: 9px; align-items: flex-start;
+    background: var(--danger-bg);
+    border: 1px solid var(--danger-bd);
+    border-radius: 8px; padding: 11px 13px;
+    margin-bottom: 16px;
+  }
+  .warn-box svg { flex-shrink: 0; margin-top: 1px; }
+  .warn-txt { font-size: 13px; color: var(--danger); line-height: 1.45; }
+  @media (prefers-color-scheme: dark) { .warn-txt { color: #ef9082; } }
+</style>
+</head>
+<body>
+<div id="root"></div>
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+
+<script type="text/babel">
+const BREAKERS = [
+  // Row 1 — Solar
+  { id:'r1-1', row:1, source:'solar', type:'rccb',     rating:'40A', sensitivity:'30mA',
+    label:'Solar RCCB',                  controls:'Earth-leakage protection for the entire solar circuit.' },
+  { id:'r1-2', row:1, source:'solar', type:'mcb',      rating:'C16',
+    label:'Hob & Kitchen LEDs',          controls:'Induction hob and kitchen LED lighting.' },
+  { id:'r1-3', row:1, source:'solar', type:'mcb',      rating:'C16',
+    label:'Microwave Oven Plugs',        controls:'Plug sockets for microwave oven.' },
+  { id:'r1-4', row:1, source:'solar', type:'mcb',      rating:'C16',
+    label:'Fridge',                      controls:'Refrigerator plug circuit.' },
+  { id:'r1-5', row:1, source:'solar', type:'mcb',      rating:'C16',
+    label:'Washing Machine & Work Area', controls:'Washing machine plug and work-area sockets.' },
+
+  // Row 2 — Solar
+  { id:'r2-1', row:2, source:'solar', type:'mcb', rating:'C16', empty:true,
+    label:'Empty',                               controls:'Not in use.' },
+  { id:'r2-2', row:2, source:'solar', type:'mcb', rating:'C16',
+    label:'Water Filter & Kitchen Lights',       controls:'Water filter plug and kitchen lighting.' },
+  { id:'r2-3', row:2, source:'solar', type:'mcb', rating:'C16',
+    label:'West Room',                           controls:'West room lights and plug points.' },
+  { id:'r2-4', row:2, source:'solar', type:'mcb', rating:'C16',
+    label:'1F Bathroom, Staircase, TV & Dining', controls:'First floor bathroom, staircase, TV and dining room.' },
+  { id:'r2-5', row:2, source:'solar', type:'mcb', rating:'C16',
+    label:'Hall North, 1F East, Sitout & GF East', controls:'Hall north side, 1st floor east room, sitout and ground floor east room.' },
+  { id:'r2-6', row:2, source:'solar', type:'mcb', rating:'C16',
+    label:'1F AC Room & Pooja Cupboard',         controls:'First floor AC room and pooja cupboard.' },
+
+  // Row 3 — KSEB
+  { id:'r3-1', row:3, source:'kseb', type:'isolator', rating:'40A', poles:'2P',
+    label:'KSEB Main Isolator',
+    controls:'Main disconnect for the KSEB (grid) supply. Turn off to cut grid power entirely.',
+    warning:'Main grid cutoff — switching off kills all KSEB-fed circuits.' },
+  { id:'r3-2', row:3, source:'kseb', type:'rccb', rating:'40A', sensitivity:'30mA',
+    label:'KSEB RCCB',            controls:'Earth-leakage protection for the entire KSEB circuit.' },
+  { id:'r3-3', row:3, source:'kseb', type:'mcb',  rating:'C20',
+    label:'KSEB to Inverter',     controls:'Feed from KSEB grid to the inverter.' },
+  { id:'r3-4', row:3, source:'kseb', type:'mcb',  rating:'C16',
+    label:'Heater (East Bathroom)', controls:'Water heater in east bathroom.' },
+
+  // Row 4 — KSEB
+  { id:'r4-1', row:4, source:'kseb', type:'mcb', rating:'C16',
+    label:'AC Plug — 1st Floor',       controls:'Air conditioner plug on first floor.' },
+  { id:'r4-2', row:4, source:'kseb', type:'mcb', rating:'C16',
+    label:'AC Plug — Ground Floor',    controls:'Air conditioner plug on ground floor.' },
+  { id:'r4-3', row:4, source:'kseb', type:'mcb', rating:'C16',
+    label:'Microwave & Mixie Plugs',   controls:'Plug points for microwave and mixer-grinder.' },
+  { id:'r4-4', row:4, source:'kseb', type:'mcb', rating:'C16',
+    label:'Water Heater (West Bathroom)', controls:'Water heater in west bathroom.' },
+  { id:'r4-5', row:4, source:'kseb', type:'mcb', rating:'C10',
+    label:'TV Stand (Solar)',          controls:'TV stand circuit fed from solar side.' },
+  { id:'r4-6', row:4, source:'kseb', type:'mcb', rating:'C10',
+    label:'Motor (Solar)',             controls:'Water pump motor fed from solar side.' },
+];
+
+// Global sequential numbers 1–21
+const BREAKERS_NUMBERED = BREAKERS.map((b, i) => ({ ...b, num: i + 1 }));
+
+const ROWS = [
+  { n:1, source:'solar', title:'Row 1 — Solar', sub:'Solar RCCB + 4 MCBs' },
+  { n:2, source:'solar', title:'Row 2 — Solar', sub:'6 MCBs' },
+  { n:3, source:'kseb',  title:'Row 3 — KSEB',  sub:'Isolator · RCCB · 2 MCBs' },
+  { n:4, source:'kseb',  title:'Row 4 — KSEB',  sub:'6 MCBs' },
+];
+
+function typeLabel(b) {
+  if (b.type === 'rccb')     return 'RCCB';
+  if (b.type === 'isolator') return 'Isolator';
+  return 'MCB';
+}
+
+// Breaker visual — sm (list) and lg (popup)
+function BreakerVisual({ b, large }) {
+  const barColor = b.source === 'solar' ? '#E8970A' : '#1A65CC';
+  const bodyBg   = b.type === 'isolator' ? '#F5D5D2'
+                 : b.empty               ? '#F0EFEB'
+                 :                         '#F8F7F4';
+  const handleBg = b.type === 'isolator' ? '#C0392B'
+                 : b.type === 'rccb'     ? '#1A5FAA'  // blue for RCCB
+                 :                         '#333330';  // dark for MCB
+
+  const cls = large ? 'bv bv-lg' : 'bv';
+
+  // MCB: simple I/O handle
+  // RCCB: handle + TEST button below
+  // Isolator: double-bar symbol (no handle text)
+  const inner = b.type === 'isolator' ? (
+    <div className="bv-iso">
+      <div className="bv-iso-bar" />
+      <div className="bv-iso-bar" />
+    </div>
+  ) : b.type === 'rccb' ? (
+    <>
+      <div className="bv-handle" style={{ background: handleBg }}>
+        <span>I</span>
+      </div>
+      <div className="bv-test">TEST</div>
+    </>
+  ) : (
+    <div className="bv-handle" style={{ background: handleBg }}>
+      <span>I</span>
+    </div>
+  );
+
+  return (
+    <div className={cls}>
+      <div className="bv-bar" style={{ background: barColor }} />
+      <div className="bv-body" style={{ background: bodyBg }}>
+        {inner}
+      </div>
+    </div>
+  );
+}
+
+// Row item inside a grouped card
+function BreakerCard({ b, onOpen }) {
+  return (
+    <div
+      className={`row-item${b.empty ? ' empty' : ''}`}
+      role="button" tabIndex={0}
+      onClick={() => onOpen(b)}
+      onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onOpen(b); } }}
+    >
+      <div className={`item-icon ${b.source}`}>
+        <BreakerVisual b={b} large={false} />
+      </div>
+      <div className="item-body">
+        <div className="item-name">{b.label}</div>
+        <div className="item-type">{typeLabel(b)}</div>
+      </div>
+      <span className="item-num">{b.num}</span>
+    </div>
+  );
+}
+
+// Centered popup — no spec tags, larger
+function Popup({ b, onClose }) {
+  const open = !!b;
+
+  React.useEffect(() => {
+    if (!open) return;
+    const fn = (e) => { if (e.key === 'Escape') onClose(); };
+    window.addEventListener('keydown', fn);
+    return () => window.removeEventListener('keydown', fn);
+  }, [open, onClose]);
+
+  React.useEffect(() => {
+    document.body.style.overflow = open ? 'hidden' : '';
+    return () => { document.body.style.overflow = ''; };
+  }, [open]);
+
+  const stripeColor = b ? (b.source === 'solar' ? '#E8970A' : '#1A65CC') : 'transparent';
+
+  return (
+    <>
+      <div className={`scrim${open ? ' open' : ''}`} onClick={onClose} />
+      <div className={`popup${open ? ' open' : ''}`} role="dialog" aria-modal="true">
+        <div className="popup-stripe" style={{ background: stripeColor }} />
+        <div className="popup-body">
+          {b && (
+            <>
+              <button className="popup-close" onClick={onClose} aria-label="Close">✕</button>
+              <div className="popup-hdr">
+                <BreakerVisual b={b} large={true} />
+                <div className="popup-info">
+                  <h2 className="popup-name">{b.label}</h2>
+                  <div className="popup-tags">
+                    <span className={`ptag ${b.source}`}>
+                      {b.source === 'solar' ? 'Solar' : 'KSEB Grid'}
+                    </span>
+                    <span className="ptag neutral">{typeLabel(b)}</span>
+                  </div>
+                </div>
+              </div>
+
+              {b.warning && (
+                <div className="warn-box">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                    <path d="M12 3L2 20h20L12 3z" stroke="#C0392B" strokeWidth="2" strokeLinejoin="round"/>
+                    <path d="M12 10v4" stroke="#C0392B" strokeWidth="2" strokeLinecap="round"/>
+                    <circle cx="12" cy="17" r="1" fill="#C0392B"/>
+                  </svg>
+                  <span className="warn-txt">{b.warning}</span>
+                </div>
+              )}
+
+              <hr className="popup-divider" />
+              <p className="popup-sect-lbl">Controls</p>
+              <p className="popup-controls">{b.controls}</p>
+            </>
+          )}
+        </div>
+      </div>
+    </>
+  );
+}
+
+function App() {
+  const [selected, setSelected] = React.useState(null);
+
+  const grouped = React.useMemo(
+    () => ROWS.map(r => ({ ...r, items: BREAKERS_NUMBERED.filter(b => b.row === r.n) })),
+    []
+  );
+
+  const srcColor = (s) => s === 'solar' ? 'var(--solar)' : 'var(--kseb)';
+
+  return (
+    <>
+      <div className="page">
+        <header className="hdr">
+          <div className="hdr-card">
+            <div className="hdr-inner">
+              <p className="hdr-label">Distribution Board</p>
+              <div className="hdr-stat">
+                <span className="hdr-num">21</span>
+                <div className="hdr-unit-col">
+                  <span className="hdr-unit">Circuits</span>
+                  <span className="hdr-unit-val">4 Rows</span>
+                </div>
+              </div>
+              <p className="hdr-sub-row">Home electrical panel · Solar + KSEB dual supply</p>
+              {/* Segmented bar: each circuit is one segment, solar=amber kseb=blue */}
+              <div className="hdr-bar">
+                {BREAKERS_NUMBERED.map(b => (
+                  <div key={b.id} className="hdr-seg"
+                    style={{
+                      flex: 1,
+                      background: b.source === 'solar'
+                        ? (b.type === 'rccb' ? '#F5A623' : b.type === 'isolator' ? '#e8c06a' : '#E8970A')
+                        : (b.type === 'rccb' ? '#5BA3F5' : b.type === 'isolator' ? '#e25c4a' : '#1A65CC'),
+                      opacity: b.empty ? 0.25 : 1,
+                    }}
+                  />
+                ))}
+              </div>
+            </div>
+            <div className="hdr-legend">
+              <span className="hdr-leg-item">
+                <span className="hdr-leg-dot" style={{ background: '#E8970A' }} />Solar (11)
+              </span>
+              <span className="hdr-leg-item">
+                <span className="hdr-leg-dot" style={{ background: '#1A65CC' }} />KSEB Grid (10)
+              </span>
+              <span className="hdr-leg-item">
+                <span className="hdr-leg-dot" style={{ background: '#e25c4a' }} />Isolator
+              </span>
+            </div>
+          </div>
+        </header>
+
+        {grouped.map(group => (
+          <section key={group.n} className="section">
+            <div className="sec-hdr">
+              <div className="sec-dot" style={{ background: srcColor(group.source) }} />
+              <span className="sec-title">{group.title}</span>
+              <span className="sec-count">{group.sub}</span>
+            </div>
+            <div className="group">
+              {group.items.map(b => (
+                <BreakerCard key={b.id} b={b} onOpen={setSelected} />
+              ))}
+            </div>
+          </section>
+        ))}
+      </div>
+
+      <Popup b={selected} onClose={() => setSelected(null)} />
+    </>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+</body>
+</html>
